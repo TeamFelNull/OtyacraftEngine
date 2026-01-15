@@ -41,7 +41,7 @@ public class ItemModelProviderAccessImpl implements ItemModelProviderAccess {
                 .parent(new ModelFile.UncheckedModelFile("item/generated"));
 
         var loc = itemTexture.getLocation();
-        return of(setTexture(mb, "layer0", FileTexture.of(new ResourceLocation(loc.getNamespace(), "item/" + loc.getPath()), itemTexture.isExistingCheck())));
+        return of(setTexture(mb, "layer0", FileTexture.of(ResourceLocation.fromNamespaceAndPath(loc.getNamespace(), "item/" + loc.getPath()), itemTexture.isExistingCheck())));
     }
 
     @Override
@@ -78,7 +78,7 @@ public class ItemModelProviderAccessImpl implements ItemModelProviderAccess {
     public @NotNull MutableFileModel handheldFlatItem(@NotNull ResourceLocation itemLocation) {
         return of(this.itemModelProvider.getBuilder(itemLocation.toString())
                 .parent(new ModelFile.UncheckedModelFile("item/handheld"))
-                .texture("layer0", new ResourceLocation(itemLocation.getNamespace(), "item/" + itemLocation.getPath())));
+                .texture("layer0", ResourceLocation.fromNamespaceAndPath(itemLocation.getNamespace(), "item/" + itemLocation.getPath())));
     }
 
     @Override
@@ -87,7 +87,7 @@ public class ItemModelProviderAccessImpl implements ItemModelProviderAccess {
                 .parent(new ModelFile.UncheckedModelFile("item/handheld"));
 
         var loc = itemTexture.getLocation();
-        return of(setTexture(mb, "layer0", FileTexture.of(new ResourceLocation(loc.getNamespace(), "item/" + loc.getPath()), itemTexture.isExistingCheck())));
+        return of(setTexture(mb, "layer0", FileTexture.of(ResourceLocation.fromNamespaceAndPath(loc.getNamespace(), "item/" + loc.getPath()), itemTexture.isExistingCheck())));
     }
 
     @Override
